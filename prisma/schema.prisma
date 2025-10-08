@@ -1,0 +1,122 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Tutors {
+  id         Int       @id @default(autoincrement())
+  fullname   String
+  avatar     String?
+  job        String?
+  created_at DateTime  @default(now())
+
+  // Relations
+  Products   Products[]
+}
+
+model Users {
+  id           Int       @id @default(autoincrement())
+  firstname    String
+  lastname     String?
+  username     String    @unique
+  email        String    @unique
+  gender       String?
+  phone_number String?
+  password     String
+  avatar       String?
+  created_at   DateTime  @default(now())
+
+  // Relations
+  Orders   Orders[]
+  Myclass  Myclass[]
+  Reviews  Reviews[]
+}
+
+model Products {
+  id          Int       @id @default(autoincrement())
+  tutor_id    Int?
+  thumbnail   String?
+  title       String
+  description String?
+  category    String?
+  price       Decimal
+  discount    Decimal    @default(0)
+  duration    String?    // pakai String karena Prisma belum dukung INTERVAL
+  created_at  DateTime   @default(now())
+
+  // Relations
+  Tutor     Tutors?      @relation(fields: [tutor_id], references: [id])
+  Orders    Orders[]
+  Myclass   Myclass[]
+  Moduls    Moduls[]
+  Reviews   Reviews[]
+}
+
+model Orders {
+  id              Int       @id @default(autoincrement())
+  product_id      Int
+  user_id         Int
+  method_payment  String?
+  status          String?   @default("pending")
+  created_at      DateTime  @default(now())
+
+  // Relations
+  Product Products @relation(fields: [product_id], references: [id])
+  User    Users    @relation(fields: [user_id], references: [id])
+}
+
+model Myclass {
+  id          Int      @id @default(autoincrement())
+  user_id     Int
+  product_id  Int
+  joined_at   DateTime @default(now())
+
+  // Relations
+  User     Users    @relation(fields: [user_id], references: [id])
+  Product  Products @relation(fields: [product_id], references: [id])
+
+  @@unique([user_id, product_id])
+}
+
+model Moduls {
+  id          Int      @id @default(autoincrement())
+  product_id  Int
+  title       String
+
+  // Relations
+  Product    Products  @relation(fields: [product_id], references: [id])
+  Materials  Materials[]
+}
+
+model Materials {
+  id           Int      @id @default(autoincrement())
+  module_id    Int
+  quiz         String?
+  video_course String?
+
+  // Relations
+  Modul Moduls @relation(fields: [module_id], references: [id])
+}
+
+model Reviews {
+  review_id   Int      @id @default(autoincrement())
+  user_id     Int
+  product_id  Int
+  description String?
+  created_at  DateTime @default(now())
+
+  // Relations
+  User    Users    @relation(fields: [user_id], references: [id])
+  Product Products @relation(fields: [product_id], references: [id])
+}
