@@ -1,5 +1,5 @@
 import { Request, response, Response } from "express";
-import ApiResponse from "../utils/ApiResponse";
+import ApiResponse from "../../utils/ApiResponse";
 
 export default {
   async healthCheck(req: Request, res: Response) {

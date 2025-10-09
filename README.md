@@ -21,7 +21,7 @@ Video Belajar Backend is a RESTful API service built to power and support self-l
 - `POST /reset-password/:resetToken` - Reset forgotten password
 - `POST /resend-email-verification` - Resend verification email (secured)
 
-**Project Routes** (`/api/v1/products/`)
+**Courses Routes** (`/api/v1/courses/`)
 
 - `POST /` - Create product course
 
@@ -29,19 +29,21 @@ Video Belajar Backend is a RESTful API service built to power and support self-l
 {
   "meta": {
     "status": 201,
-    "message": "success create product"
+    "message": "success create course"
   },
   "data": {
-    "id": 6,
-    "tutor_id": null,
-    "thumbnail": "https://photutorial.com/wp-content/uploads/2023/04/Featured-image-AI-image-generators-by-Midjourney.png",
-    "title": "Belajar React",
-    "description": "Belajar React",
-    "category": "Programmer",
+    "course_id": 5,
+    "course_name": "Belajar React",
+    "description": "Kursus backend dasar menggunakan Node.js",
+    "user_id": null,
+    "category_id": null,
+    "rating": null,
+    "review_count": 0,
     "price": "200000",
-    "discount": "0",
     "duration": null,
-    "created_at": "2025-10-08T12:37:20.049Z"
+    "certificate": false,
+    "createdat": "2025-10-09T16:10:24.614Z",
+    "updatedat": null
   }
 }
 ```
@@ -52,23 +54,24 @@ Video Belajar Backend is a RESTful API service built to power and support self-l
   {
     "meta": {
       "status": 200,
-      "message": "success get products"
+      "message": "success get course"
     },
     "data": [
       {
-        "id": 6,
-        "tutor_id": null,
-        "thumbnail": "https://photutorial.com/wp-content/uploads/2023/04/Featured-image-AI-image-generators-by-Midjourney.png",
-        "title": "Belajar React",
-        "description": "Belajar React",
-        "category": "Programmer",
+        "course_id": 5,
+        "course_name": "Belajar React",
+        "description": "Kursus backend dasar menggunakan Node.js",
+        "user_id": null,
+        "category_id": null,
+        "rating": null,
+        "review_count": 0,
         "price": "200000",
-        "discount": "0",
         "duration": null,
-        "created_at": "2025-10-08T12:37:20.049Z",
-        "Tutor": null,
-        "Reviews": [],
-        "Moduls": []
+        "certificate": false,
+        "createdat": "2025-10-09T16:10:24.614Z",
+        "updatedat": null,
+        "Category": null,
+        "UserBase": null
       }
     ]
   }
@@ -80,22 +83,24 @@ Video Belajar Backend is a RESTful API service built to power and support self-l
 {
   "meta": {
     "status": 200,
-    "message": "success get product detail"
+    "message": "success get course detail"
   },
   "data": {
-    "id": 6,
-    "tutor_id": null,
-    "thumbnail": "https://photutorial.com/wp-content/uploads/2023/04/Featured-image-AI-image-generators-by-Midjourney.png",
-    "title": "Belajar React",
-    "description": "Belajar React",
-    "category": "Programmer",
+    "course_id": 5,
+    "course_name": "Belajar React",
+    "description": "Kursus backend dasar menggunakan Node.js",
+    "user_id": null,
+    "category_id": null,
+    "rating": null,
+    "review_count": 0,
     "price": "200000",
-    "discount": "0",
     "duration": null,
-    "created_at": "2025-10-08T12:37:20.049Z",
-    "Tutor": null,
-    "Reviews": [],
-    "Moduls": []
+    "certificate": false,
+    "createdat": "2025-10-09T16:10:24.614Z",
+    "updatedat": null,
+    "Category": null,
+    "UserBase": null,
+    "Sections": []
   }
 }
 ```
@@ -106,19 +111,21 @@ Video Belajar Backend is a RESTful API service built to power and support self-l
   {
     "meta": {
       "status": 200,
-      "message": "success update product"
+      "message": "success update course"
     },
     "data": {
-      "id": 6,
-      "tutor_id": null,
-      "thumbnail": "avatar",
-      "title": "Belajar Node JS",
-      "description": "Belajar Node JS",
-      "category": "Programmer",
+      "course_id": 5,
+      "course_name": "Belajar Node JS",
+      "description": "Kursus backend dasar menggunakan Node.js",
+      "user_id": null,
+      "category_id": null,
+      "rating": null,
+      "review_count": 0,
       "price": "200000",
-      "discount": "0",
       "duration": null,
-      "created_at": "2025-10-08T12:37:20.049Z"
+      "certificate": false,
+      "createdat": "2025-10-09T16:10:24.614Z",
+      "updatedat": null
     }
   }
   ```
@@ -129,20 +136,9 @@ Video Belajar Backend is a RESTful API service built to power and support self-l
 {
   "meta": {
     "status": 200,
-    "message": "success delete product"
+    "message": "success delete course"
   },
-  "data": {
-    "id": 6,
-    "tutor_id": null,
-    "thumbnail": "avatar",
-    "title": "Belajar Node JS",
-    "description": "Belajar Node JS",
-    "category": "Programmer",
-    "price": "200000",
-    "discount": "0",
-    "duration": null,
-    "created_at": "2025-10-08T12:37:20.049Z"
-  }
+  "data": 5
 }
 ```
 
